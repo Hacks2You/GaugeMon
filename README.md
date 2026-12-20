@@ -37,7 +37,7 @@ Each agent has its own API key, created by an admin in the web GUI. The agent re
 Requirements: Docker with the Compose plugin (64-bit Raspberry Pi OS recommended).
 
 ```bash
-git clone https://github.com/<your-user>/gaugemon.git /opt/gaugemon
+git clone https://github.com/Hacks2You/gaugemon.git /opt/gaugemon
 cd /opt/gaugemon
 nano docker-compose.yml        # set CERT_HOST, CERT_IPS and ADMIN_PASSWORD
 docker compose up -d --build
@@ -84,7 +84,7 @@ py -m PyInstaller --onefile --noconsole --hidden-import pystray._win32 --name Ga
 
 ```bash
 cd agent
-sudo ./install-linux.sh https://192.168.1.42:8443 YOUR_API_KEY /path/to/server.crt
+sudo ./install-linux.sh https://<server IP>:8443 YOUR_API_KEY /path/to/server.crt
 systemctl status gaugemon-agent
 journalctl -u gaugemon-agent -f
 ```
@@ -99,7 +99,7 @@ Settings come from the config file (`%APPDATA%\GaugeMon\config.json` on Windows,
 
 ```json
 {
-  "server": "https://192.168.1.42:8443",
+  "server": "https://<server IP>:8443",
   "key": "YOUR_API_KEY",
   "ca": "server.crt",
   "interval": 15,
@@ -109,7 +109,7 @@ Settings come from the config file (`%APPDATA%\GaugeMon\config.json` on Windows,
 
 | Option | Meaning |
 |---|---|
-| `--server` | Server URL, for example `https://pi.local:8443` |
+| `--server` | Server URL, for example `https://<server IP>:8443` |
 | `--key` | API key of this client |
 | `--ca` | Server certificate to trust (relative paths are looked up next to the config file) |
 | `--interval` | Seconds between reports (default 15) |
@@ -205,10 +205,20 @@ Agents: replace `agent.py` and restart (rebuild the exe on Windows). Older agent
 - Login attempts are rate-limited per IP in memory only, and the server uses a single worker process (SQLite).
 - Put the server behind your own firewall or VPN rather than exposing it to the internet.
 
+## License
+ 
+GaugeMon is **source-available**: you can read, modify and share the code, but the license is not an OSI-approved open-source license, because it charges for organisation use.
+ 
+| Use | Cost |
+|---|---|
+| Personal, private use (home network, hobby) | Free |
+| Company, business or other organisation: the server | DKK 5,000, one time, per server |
+| Company, business or other organisation: each monitored agent | DKK 1,000, one time, per agent |
+ 
+Prices exclude VAT. A paid license is perpetual and includes updates within the same major version. To buy a license, contact [your e-mail address]. Read the full terms in [LICENSE](LICENSE).
+ 
 ## Credits and copyright
-
+ 
 GaugeMon was created by **David Pommer**.
-
-Copyright © 2026 David Pommer. All rights reserved.
-
-No open-source license has been granted. Add a `LICENSE` file if you want to allow others to use, change or share the code.
+ 
+Copyright © 2026 David Pommer. All rights reserved except as granted in the [LICENSE](LICENSE).
