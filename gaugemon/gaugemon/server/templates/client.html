@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block body %}
+{% include "_refresh.html" %}
+<h2>{{ c['name'] }} <a href="{{ url_for('security', cid=c['id']) }}"><button class="sec" style="font-size:13px">Security</button></a></h2>
+<p>{% for h, l in [(1,'1 h'),(6,'6 h'),(24,'24 h'),(168,'7 d')] %}<a href="?hours={{ h }}"><button class="{{ '' if h==hours else 'sec' }}">{{ l }}</button></a> {% endfor %}</p>
+<div class="grid">{% for ch in charts %}<div class="card">
+<h3>{{ ch.label }}<span class="{{ ch.lv }}-t">{{ ch.now }}</span></h3>{{ ch.svg }}
+<div class="muted">avg {{ ch.avg }} · max {{ ch.max }}</div></div>{% endfor %}</div>
+<script>document.querySelectorAll('text[data-ts]').forEach(function(e){var d=new Date(e.dataset.ts*1000),t=d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});e.textContent=e.dataset.long==='1'?d.toLocaleDateString([],{day:'2-digit',month:'2-digit'})+' '+t:t;});</script>{% endblock %}

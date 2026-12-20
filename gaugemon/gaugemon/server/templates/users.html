@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block body %}
+<h2>Users</h2>
+<p class="muted"><b>Admin</b> manages everything. <b>User</b> sees the dashboard, statistics and security results. <b>Display</b> sees only the dashboard and is never logged out, for a wall screen or tablet.</p>
+<form method="post" class="card"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="action" value="add">
+<input name="username" placeholder="Username" required> <input name="password" type="password" placeholder="Password (min 10)" required>
+<select name="role"><option value="user">User</option><option value="admin">Admin</option><option value="display">Display</option></select> <button>Add user</button></form><br>
+<div class="card" style="overflow-x:auto"><table><tr><th>User</th><th>Role</th><th>2FA</th><th>Actions</th></tr>
+{% for u in users %}{% set role = 'admin' if u['is_admin'] else ('display' if u['is_display'] else 'user') %}
+<tr><td>{{ u['username'] }}</td><td>{{ role|capitalize }}</td><td>{{ 'On' if u['totp_secret'] else 'Off' }}</td><td>
+<form method="post" class="inline"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="id" value="{{ u['id'] }}">
+<select name="role">{% for r in ('user', 'admin', 'display') %}<option value="{{ r }}" {{ 'selected' if r == role }}>{{ r|capitalize }}</option>{% endfor %}</select>
+<button class="sec" name="action" value="set_role">Set role</button>
+{% if u['totp_secret'] %}<button class="sec" name="action" value="remove_2fa">Remove 2FA</button>{% endif %}
+<input name="password" type="password" placeholder="New password" style="width:130px"><button class="sec" name="action" value="reset_pw">Reset pw</button>
+<button class="del" name="action" value="delete">Delete</button></form></td></tr>{% endfor %}</table></div>{% endblock %}

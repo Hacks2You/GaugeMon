@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% block body %}
+<h2>Monitored clients</h2>
+{% if new_key %}<div class="flash">New API key: <code>{{ new_key }}</code></div>{% endif %}
+<form method="post" class="card"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="action" value="add">
+<input name="name" placeholder="Client name, e.g. Office-PC" required> <button>Add client</button></form><br>
+<div class="card" style="overflow-x:auto"><table><tr><th>Name</th><th>Last seen</th><th>API key</th><th>Security scans</th><th></th></tr>
+{% for c in clients %}<tr><td>{{ c.name }}</td><td class="muted">{{ c.seen }}</td>
+<td>{% if c.key %}<label><input type="checkbox" onchange="this.closest('td').querySelector('code').hidden=!this.checked"> Show</label>
+<code hidden>{{ c.key }}</code>{% else %}<span class="muted">Not available. Use New key.</span>{% endif %}</td>
+<td><form method="post"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="id" value="{{ c.id }}">
+<label title="Open ports, firewall, pending updates on the agent's computer"><input type="checkbox" name="host" {{ 'checked' if c.host }}> Computer</label>
+<label title="Finds devices and risky open ports on the agent's own private network (max /24)"><input type="checkbox" name="network" {{ 'checked' if c.network }}> Network</label>
+<label title="Checks service banners for outdated or known-bad software (not a CVE database)"><input type="checkbox" name="vuln" {{ 'checked' if c.vuln }}> Vulnerability</label><br>
+<button class="sec" name="action" value="scan_opts">Save</button> <button class="sec" name="action" value="scan_now">Scan now</button></form></td>
+<td><form method="post" class="inline"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="id" value="{{ c.id }}">
+<button class="sec" name="action" value="regen" onclick="return confirm('Create a new key? The agent must be updated.')">New key</button>
+<button class="del" name="action" value="delete" onclick="return confirm('Delete client and its data?')">Delete</button></form></td></tr>{% endfor %}</table></div>{% endblock %}

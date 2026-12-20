@@ -1,0 +1,24 @@
+{% extends "base.html" %}{% block body %}
+<h2>Warning and alert thresholds</h2>
+<p class="muted">Value at or above <b>Warning</b> turns yellow, at or above <b>Alert</b> turns red. Use 0 to disable. Network is in KB/s.</p>
+<form method="post" class="card"><input type="hidden" name="csrf" value="{{ csrf }}">
+<table><tr><th>Metric</th><th>Warning</th><th>Alert</th></tr>
+{% for k, m in metrics.items() %}<tr><td>{{ m[0] }} ({{ m[1] }})</td>
+<td><input name="warn_{{ k }}" type="number" step="any" min="0" value="{{ th[k][0] }}"></td>
+<td><input name="alert_{{ k }}" type="number" step="any" min="0" value="{{ th[k][1] }}"></td></tr>{% endfor %}</table>
+<p><button>Save</button></p></form><br>
+<form method="post" action="{{ url_for('settings_tls') }}" class="card"><input type="hidden" name="csrf" value="{{ csrf }}">
+<h3>Self-signed certificates</h3>
+<p class="muted">Agents started with <code>--accept-selfsigned</code> skip checking the server certificate (the connection is still TLS 1.3 encrypted, but the server's identity is not verified). They are rejected unless you allow it here.</p>
+<label><input type="checkbox" name="accept_selfsigned" {{ 'checked' if accept_ss }}> Accept agents using a self-signed certificate</label>
+<p><button>Save</button></p></form><br>
+<form method="post" action="{{ url_for('settings_scan') }}" class="card"><input type="hidden" name="csrf" value="{{ csrf }}">
+<h3>Security scans</h3>
+<p class="muted">How often agents run the security scans that are switched on for them (under Clients).</p>
+Scan every <select name="hours">{% for h in (1, 3, 6, 12, 24) %}<option value="{{ h }}" {{ 'selected' if h|string == scan_h }}>{{ h }} h</option>{% endfor %}</select>
+<button>Save</button></form><br>
+<form method="post" action="{{ url_for('settings_idle') }}" class="card"><input type="hidden" name="csrf" value="{{ csrf }}">
+<h3>Automatic logout</h3>
+<p class="muted">Admins and users are logged out after this much inactivity. Pages that refresh themselves do not count as activity. Users with the Display role are never logged out.</p>
+Log out after <select name="minutes">{% for m in (5, 15, 30, 60, 240) %}<option value="{{ m }}" {{ 'selected' if m|string == idle_m }}>{{ m }} min</option>{% endfor %}</select>
+<button>Save</button></form>{% endblock %}
