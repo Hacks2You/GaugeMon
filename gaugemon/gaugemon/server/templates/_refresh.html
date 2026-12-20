@@ -1,8 +1,0 @@
-<p class="muted" style="text-align:right">Auto-refresh:
-<select id="gm-refresh"><option value="0">Off</option><option value="5">5 s</option><option value="10">10 s</option>
-<option value="15">15 s</option><option value="30">30 s</option><option value="60">1 min</option><option value="300">5 min</option></select></p>
-<script>(function(){var k="gm_refresh",s=document.getElementById("gm-refresh"),v="15";
-try{v=localStorage.getItem(k)||"15"}catch(e){}
-s.value=v;if(!s.value){s.value="15";v="15"}
-if(+v>0)setTimeout(function(){var u=new URL(location.href);u.searchParams.set("_r","1");location.replace(u.toString())},+v*1000);
-s.onchange=function(){try{localStorage.setItem(k,s.value)}catch(e){}var u=new URL(location.href);u.searchParams.delete("_r");location.replace(u.toString())}})();</script>
