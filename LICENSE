@@ -1,0 +1,110 @@
+GaugeMon License (source-available)
+
+Copyright (c) 2026 David Pommer. All rights reserved, except for the rights
+granted below.
+
+In short: GaugeMon is free for personal, private use. Companies and other
+organisations pay a one-time fee of DKK 5,000 per server and DKK 1,000 per
+monitored agent. The full terms are below; if this summary and the terms
+differ, the terms apply.
+
+1. DEFINITIONS
+
+"Software" means GaugeMon, including its server, agent, web interface, icon,
+documentation and any updates, in source or binary form.
+
+"Personal Use" means use by an individual, for private and non-commercial
+purposes, on computers that the individual or the individual's household
+privately owns or controls (for example a home network or a hobby project).
+Use on behalf of, or on equipment of, an employer, a business or any other
+Organisation is not Personal Use.
+
+"Organisation" means any company, sole proprietorship, partnership,
+association, club, foundation, school, public authority, non-profit or other
+legal entity or business activity, and any individual acting for one.
+Providing monitoring to customers or clients is Organisation use.
+
+"Server" means one installation of the Software's server component.
+
+"Agent" means one monitored computer, virtual machine or device that runs the
+Software's agent (or any other client) and reports data to a Server.
+
+2. PERSONAL USE (FREE)
+
+You may use, copy and modify the Software for Personal Use free of charge.
+This right is non-exclusive, worldwide and non-transferable.
+
+3. ORGANISATION USE (PAID)
+
+An Organisation may use the Software only after paying for a license:
+
+  a) DKK 5,000, one time, for each Server; and
+  b) DKK 1,000, one time, for each Agent.
+
+Fees are in Danish kroner and exclude VAT and other taxes.
+
+A paid license is perpetual and covers the Server or Agent it was bought for,
+including updates within the same major version of the Software. An Agent
+license may be moved to a replacement computer or device. Additional Agents
+may be added at any time by paying the Agent fee for them. The number of
+Agents in use must not exceed the number paid for.
+
+Paying the Server fee does not include any Agents.
+
+4. HOW TO BUY
+
+Contact: [your e-mail address]. Payment is by invoice. You receive a written
+confirmation stating the Organisation, the number of Servers and the number of
+Agents licensed. The confirmation is your proof of license.
+
+5. REDISTRIBUTION
+
+You may share unmodified or modified copies of the source code, for example in
+a public repository, if you include this license and all copyright notices, and
+the recipient is bound by the same terms. Sharing does not give anyone a
+license to use the Software for an Organisation without payment.
+
+6. RESTRICTIONS
+
+You may not:
+  a) remove or change copyright notices or the credit to the author, including
+     the credit on the About page of the web interface;
+  b) sublicense the Software or sell it, or offer it as a hosted or managed
+     service to others, without a written agreement with the author;
+  c) use the Software in violation of law, or to monitor or scan computers or
+     networks you do not own or are not authorised to monitor.
+
+7. CONTRIBUTIONS
+
+If you submit code or other material to the project, you grant the author a
+perpetual, worldwide, irrevocable, royalty-free right to use, modify, publish
+and sublicense it as part of the Software, including under other licenses.
+
+8. THIRD-PARTY COMPONENTS
+
+The Software uses third-party components (for example Flask, gunicorn, psutil,
+pyotp, qrcode, cryptography, pystray and Pillow). They remain under their own
+licenses, which apply to those components only.
+
+9. TERMINATION
+
+Your rights end automatically if you breach this license. If the breach is
+unpaid fees for Organisation use, you may restore your rights by paying within
+30 days after written notice. Terms that by their nature should continue
+(including sections 6, 7, 10 and 11) survive termination.
+
+10. NO WARRANTY AND LIMITATION OF LIABILITY
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR
+PURPOSE, SECURITY AND NON-INFRINGEMENT. SECURITY SCANS AND MONITORING RESULTS
+ARE INFORMATION ONLY AND MAY BE INCOMPLETE OR WRONG. TO THE EXTENT PERMITTED
+BY LAW, THE AUTHOR IS NOT LIABLE FOR ANY CLAIM, DAMAGE OR LOSS ARISING FROM THE
+SOFTWARE OR ITS USE, AND THE AUTHOR'S TOTAL LIABILITY TO AN ORGANISATION IS
+LIMITED TO THE FEES THAT ORGANISATION PAID. NOTHING IN THIS LICENSE LIMITS
+LIABILITY THAT CANNOT BE LIMITED UNDER APPLICABLE LAW.
+
+11. GOVERNING LAW
+
+This license is governed by Danish law. Disputes are decided by the Danish
+courts, [your local Danish court] as the first instance.
