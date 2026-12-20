@@ -1,4 +1,4 @@
-<p align="center"><img src="server/static/icon.svg" width="96" alt="GaugeMon icon"></p>
+<p align="center"><img src="icon.svg" width="96" alt="GaugeMon icon"></p>
 
 # GaugeMon
 
