@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block body %}
+<h2>My account</h2>
+<div class="card"><h3>Change password</h3><form method="post"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="action" value="password">
+<input name="current" type="password" placeholder="Current password" required> <input name="new" type="password" placeholder="New (min 10)" required> <button>Change</button></form></div><br>
+<div class="card"><h3>Two-factor authentication (authenticator app)</h3>
+{% if secret %}<p>Scan with Google Authenticator, Microsoft Authenticator, Aegis, 1Password etc., then enter the code.</p>
+<img src="{{ qr }}" width="200" height="200" style="background:#fff;padding:8px;border-radius:8px"><p class="muted">Manual key: <code>{{ secret }}</code></p>
+<form method="post"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="action" value="2fa_confirm">
+<input name="code" inputmode="numeric" maxlength="6" placeholder="6-digit code" required> <button>Enable</button></form>
+{% elif user['totp_secret'] %}<p class="ok-t">2FA is enabled.</p>
+<form method="post"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="action" value="2fa_disable">
+<input name="current" type="password" placeholder="Password" required> <input name="code" inputmode="numeric" maxlength="6" placeholder="Code" required> <button class="del">Disable 2FA</button></form>
+{% else %}<form method="post"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="action" value="2fa_start"><button>Set up 2FA</button></form>{% endif %}</div>{% endblock %}
