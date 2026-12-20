@@ -1,0 +1,14 @@
+services:
+  gaugemon:
+    build: ./server
+    container_name: gaugemon
+    restart: unless-stopped
+    ports:
+      - "8443:8443"
+    environment:
+      CERT_HOST: "pi.local"          # name clients use to reach the server
+      CERT_IPS: ""                   # e.g. "192.168.1.10"
+      ADMIN_PASSWORD: "change-me-now-please"   # first-start admin password
+      RETENTION_DAYS: "30"
+    volumes:
+      - ./data:/data
